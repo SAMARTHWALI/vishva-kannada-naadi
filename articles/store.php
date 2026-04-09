@@ -2,6 +2,7 @@
 // articles/store.php
 require_once '../config/db.php';
 require_once '../auth/session.php';
+require_once '../includes/push_notification.php';
 checkLogin();
 
 if (isset($_POST['submit'])) {
@@ -21,7 +22,7 @@ if (isset($_POST['submit'])) {
         $imgName = time() . '_' . $_FILES['featured_image']['name'];
         $imgPath = '../assets/uploads/images/' . $imgName;
         if (move_uploaded_file($_FILES['featured_image']['tmp_name'], $imgPath)) {
-            $featured_image = '/vishwakannadanaadi/assets/uploads/images/' . $imgName;
+            $featured_image = '/assets/uploads/images/' . $imgName;
         }
     }
 
@@ -32,7 +33,7 @@ if (isset($_POST['submit'])) {
         $vidName = time() . '_' . $_FILES['video_file']['name'];
         $vidPath = '../assets/uploads/videos/' . $vidName;
         if (move_uploaded_file($_FILES['video_file']['tmp_name'], $vidPath)) {
-            $video_url = '/vishwakannadanaadi/assets/uploads/videos/' . $vidName;
+            $video_url = '/assets/uploads/videos/' . $vidName;
         }
     }
 
@@ -40,6 +41,12 @@ if (isset($_POST['submit'])) {
         $stmt = $pdo->prepare("INSERT INTO articles (title, slug, content, featured_image, video_url, video_type, category_id, author_id, status) 
                                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
         $stmt->execute([$title, $slug, $content, $featured_image, $video_url, $video_type, $category_id, $author_id, $status]);
+        $articleId = $pdo->lastInsertId();
+
+        // Send Push Notification if published
+        if ($status === 'published') {
+            sendFCMNotification($title, $content, $articleId);
+        }
         
         header("Location: index.php?msg=added");
         exit();
@@ -48,6 +55,10 @@ if (isset($_POST['submit'])) {
             die("Error: The slug '$slug' already exists. Please choose a different title.");
         }
         die("Error: " . $e->getMessage());
+    }
+}
+?>
+" . $e->getMessage());
     }
 }
 ?>

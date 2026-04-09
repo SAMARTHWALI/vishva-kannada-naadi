@@ -16,6 +16,7 @@ try {
 $extraStyles = '';
 $extraScripts = '
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.3/tinymce.min.js" referrerpolicy="origin"></script>
+<script src="/assets/js/kannada-ime.js?v=' . time() . '"></script>
 <script>
   tinymce.init({
     selector: "#editor",
@@ -23,7 +24,22 @@ $extraScripts = '
     toolbar: "undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
     height: 500,
     branding: false,
-    directionality: "ltr"
+    directionality: "ltr",
+    setup: function (editor) {
+        editor.on("init", function () {
+            // Hook the self-contained Kannada IME to TinyMCE
+            if (typeof hookTinyMCE === "function") {
+                hookTinyMCE(editor, "kannada_toggle");
+            }
+        });
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", function() {
+      // Initialize Kannada Typing for Title
+      if (typeof hookKannadaIME === "function") {
+          hookKannadaIME("title", "kannada_toggle");
+      }
   });
 
   function generateSlug(text) {
@@ -50,13 +66,19 @@ include '../includes/header.php';
     </div>
 </div>
 
-<form action="/vishwakannadanaadi/articles/store.php" method="POST" enctype="multipart/form-data">
+<form action="/articles/store.php" method="POST" enctype="multipart/form-data">
     <div class="row">
         <div class="col-lg-8">
             <div class="card shadow-sm mb-4">
                 <div class="card-body">
                     <div class="mb-3">
-                        <label class="form-label fw-bold">Article Title</label>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <label class="form-label fw-bold mb-0">Article Title</label>
+                            <div class="form-check form-switch p-0 m-0 d-flex align-items-center">
+                                <label class="form-check-label me-5 small fw-bold text-primary" for="kannada_toggle">ಕನ್ನಡ ಟೈಪಿಂಗ್ (Kannada Mode)</label>
+                                <input class="form-check-input ms-2" type="checkbox" role="switch" id="kannada_toggle" checked>
+                            </div>
+                        </div>
                         <input type="text" name="title" id="title" class="form-control form-control-lg" required placeholder="Enter article title...">
                     </div>
                     <div class="mb-3">
@@ -68,7 +90,7 @@ include '../includes/header.php';
                     </div>
                     <div class="mb-0">
                         <label class="form-label fw-bold">Content</label>
-                        <textarea name="content" id="editor"></textarea>
+                        <textarea name="content" id="editor" style="width: 100%; min-height: 450px; border: 1px solid #dee2e6; border-radius: 8px; padding: 15px;"></textarea>
                     </div>
                 </div>
             </div>

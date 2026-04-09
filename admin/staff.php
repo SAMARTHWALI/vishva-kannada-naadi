@@ -15,8 +15,11 @@ if (isset($_POST['add_staff'])) {
     $role = $_POST['role'];
     
     try {
-        $stmt = $pdo->prepare("INSERT INTO staff_users (name, email, password, role) VALUES (?, ?, ?, ?)");
-        $stmt->execute([$name, $email, $password, $role]);
+        // The DB requires a 'username' which is UNIQUE and NOT NULL. Generate one from the email.
+        $username = substr(explode('@', $email)[0], 0, 40) . '_' . rand(1000, 9999);
+        
+        $stmt = $pdo->prepare("INSERT INTO staff_users (name, username, email, password, role) VALUES (?, ?, ?, ?, ?)");
+        $stmt->execute([$name, $username, $email, $password, $role]);
         header("Location: staff.php?msg=added");
         exit();
     } catch (PDOException $e) {

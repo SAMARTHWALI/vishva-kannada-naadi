@@ -266,7 +266,7 @@ $pass = ''; // Your MySQL password
 
 ### Step 3: Access the System
 1. Start XAMPP/WAMP
-2. Navigate to: `http://localhost/vishwakannadanaadi/`
+2. Navigate to: `http://localhost/`
 3. Login with: **admin@vishwakkannada.com** / **admin123**
 
 ### Step 4: First-Time Setup
@@ -387,7 +387,7 @@ if ($role !== 'admin') {
 3. **File Size**: Add upload size limits in php.ini if needed
 4. **Backup**: Regular database backups recommended
 5. **SSL**: Use HTTPS in production environment
-6. **Paths**: All paths use `/vishwakannadanaadi/` prefix for XAMPP
+6. **Paths**: All paths use `/` prefix for XAMPP
 
 ---
 
@@ -405,6 +405,26 @@ if ($role !== 'admin') {
 ---
 
 **Implementation Completed By**: Antigravity AI Assistant  
-**Date**: February 16, 2026  
-**Total Development Time**: ~1 hour  
+**Date**: April 07, 2026
+
+---
+
+## Recent Security & Bug Fix Updates (April 07, 2026)
+
+### 1. Zero-Trust Default in Device Authenticator
+- **Issue**: Writers were incorrectly bypassing the "Pending Authorization" hardware lock due to strict MySQL ENUM constraints silently wiping the invalid `'writer'` role literal into a blank string structure.
+- **Fix**: Expanded the database schema to explicitly support `ENUM('writer')`. Reconstructed `login_process.php` with a **Zero-Trust Failsafe** (`if ($user['role'] !== 'admin')`), ensuring that any unclassified, broken, or standard user attempting a backdoor bypass is automatically rejected. The only entity immune to device authorization is an explicitly declared `'admin'`.
+
+### 2. Administrator Dashboard Privacy Isolation
+- **Issue**: `dashboard.php` globally fetched all 21 articles, total views, and total likes, inadvertently exposing site-wide macro data to local Writers. 
+- **Fix**: Implemented strict role-based separation at the top of the analytics model. The dashboard now conditionally filters queries (`WHERE author_id = ?`) so Writers solely see their exact footprint metrics and proprietary articles. Admins retain global transparency.
+
+### 3. CMS "Add Staff" Integrity Constraint Fix
+- **Issue**: Attempting to add a new writer threw a hardcoded "Email already exists" warning (SQL Error 23000) because the database mandated a unique `username`, which the form was omitting.
+- **Fix**: Re-engineered `staff.php`'s background processor to autonomously splinter and inject a mathematically randomized username tag (e.g., `writer_7384`) synthesized directly from the payload email string to silently satisfy the `NOT NULL` constraint and successfully instantiate the user.
+
+### 4. Feed Output Rendering Sync
+- **Issue**: Internal CMS articles spawned absolute URIs on isolated internal server ports (`localhost:8081` mapping inside `feed.php`), fatally blinding the React Native Web app rendering logic.
+- **Fix**: Scalpeled the static base URL string append out of `api/articles/feed.php`. The React App’s proprietary `getImageUrl()` runtime component now seamlessly handles raw relative pathings and binds them out optimally.
 **Lines of Code**: ~2,500+ lines across all files
+de**: ~2,500+ lines across all files

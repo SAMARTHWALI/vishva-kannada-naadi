@@ -49,7 +49,7 @@ The `config/db.php` is already configured for XAMPP defaults:
 ## Step 4: Access Your CMS
 
 1. Open browser
-2. Go to: `http://localhost/vishwakannadanaadi/`
+2. Go to: `http://localhost/`
 3. Login with:
    - Email: `admin@vishwakkannada.com`
    - Password: `admin123`
@@ -121,4 +121,5 @@ Make sure these folders are writable:
 ---
 
 **Your CMS will be accessible at:**
-`http://localhost/vishwakannadanaadi/`
+`http://localhost/`
+ttp://localhost/vishwakannadanaadi/`

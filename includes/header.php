@@ -17,7 +17,7 @@ checkLogin();
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;700&display=swap" rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/vishwakannadanaadi/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
     
     <?php if (isset($extraStyles)) echo $extraStyles; ?>
 </head>
@@ -29,7 +29,7 @@ checkLogin();
 <div id="content">
     <nav class="navbar navbar-expand-lg navbar-light">
         <div class="container-fluid">
-            <button type="button" id="sidebarCollapse" class="btn btn- लिंक text-dark">
+            <button type="button" id="sidebarCollapse" class="btn btn-link text-dark">
                 <i class="fas fa-align-left"></i>
             </button>
             <div class="ms-auto d-flex align-items-center">
@@ -41,7 +41,7 @@ checkLogin();
                     <ul class="dropdown-menu dropdown-menu-end shadow">
                         <li><a class="dropdown-item disabled" href="#">Profile Settings</a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item text-danger" href="/vishwakannadanaadi/auth/logout.php"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        <li><a class="dropdown-item text-danger" href="/auth/logout.php"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
                     </ul>
                 </div>
             </div>

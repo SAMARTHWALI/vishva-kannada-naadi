@@ -21,8 +21,8 @@ if (isset($_POST['login'])) {
         $user = $stmt->fetch();
 
         if ($user && password_verify($password, $user['password'])) {
-            // Enforcement: Check device authorization for writers
-            if ($user['role'] === 'writer') {
+            // Enforcement: Check device authorization for writers (Zero-Trust fallback: trigger on any role that is not strictly an admin)
+            if ($user['role'] !== 'admin') {
                 $deviceToken = $_COOKIE['device_token'] ?? null;
                 $deviceInfo = $_SERVER['HTTP_USER_AGENT'] ?? 'Unknown Device';
                 

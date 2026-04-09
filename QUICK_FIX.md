@@ -25,7 +25,7 @@ INSERT INTO staff_users (name, email, password, role, status) VALUES
 
 6. **You should see**: "1 row inserted" message
 
-7. **Now try logging in** at: http://localhost/vishwakannadanaadi/
+7. **Now try logging in** at: http://localhost/
    - Email: `admin@vishwakkannada.com`
    - Password: `admin123`
 
@@ -53,3 +53,4 @@ Once you can login:
 ---
 
 **Need more help?** Run `debug_login.php` in your browser to see detailed diagnostics.
+iled diagnostics.

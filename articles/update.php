@@ -2,6 +2,7 @@
 // articles/update.php
 require_once '../config/db.php';
 require_once '../auth/session.php';
+require_once '../includes/push_notification.php';
 checkLogin();
 
 if (isset($_POST['submit'])) {
@@ -40,7 +41,7 @@ if (isset($_POST['submit'])) {
         $imgName = time() . '_' . $_FILES['featured_image']['name'];
         $imgPath = '../assets/uploads/images/' . $imgName;
         if (move_uploaded_file($_FILES['featured_image']['tmp_name'], $imgPath)) {
-            $featured_image = '/vishwakannadanaadi/assets/uploads/images/' . $imgName;
+            $featured_image = '/assets/uploads/images/' . $imgName;
         }
     }
 
@@ -51,7 +52,7 @@ if (isset($_POST['submit'])) {
         $vidName = time() . '_' . $_FILES['video_file']['name'];
         $vidPath = '../assets/uploads/videos/' . $vidName;
         if (move_uploaded_file($_FILES['video_file']['tmp_name'], $vidPath)) {
-            $video_url = '/vishwakannadanaadi/assets/uploads/videos/' . $vidName;
+            $video_url = '/assets/uploads/videos/' . $vidName;
         }
     } elseif ($video_type == 'none') {
         $video_url = null;
@@ -61,10 +62,19 @@ if (isset($_POST['submit'])) {
         $stmt = $pdo->prepare("UPDATE articles SET title = ?, slug = ?, content = ?, featured_image = ?, video_url = ?, video_type = ?, category_id = ?, status = ? WHERE id = ?");
         $stmt->execute([$title, $slug, $content, $featured_image, $video_url, $video_type, $category_id, $status, $id]);
         
+        // Send Push Notification if status is published
+        if ($status === 'published') {
+            sendFCMNotification($title, $content, $id);
+        }
+
         header("Location: index.php?msg=updated");
         exit();
     } catch (PDOException $e) {
         die("Error: " . $e->getMessage());
+    }
+}
+?>
+" . $e->getMessage());
     }
 }
 ?>

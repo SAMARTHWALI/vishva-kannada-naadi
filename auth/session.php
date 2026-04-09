@@ -18,7 +18,7 @@ function protectPage() {
         $root = (isset($_SERVER['HTTPS']) ? "https" : "http") . "://$_SERVER[HTTP_HOST]";
         // This is a bit tricky with local folder structures, 
         // using relative path for now assuming standard includes
-        header("Location: /vishwakannadanaadi/index.php"); 
+        header("Location: /index.php"); 
         exit();
     }
 }

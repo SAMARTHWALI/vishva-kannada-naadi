@@ -18,7 +18,7 @@ if (isset($_POST['upload'])) {
         $filePath = $uploadDir . $fileName;
         
         if (move_uploaded_file($file['tmp_name'], $filePath)) {
-            $dbPath = '/vishwakannadanaadi/assets/uploads/' . ($fileType == 'image' ? 'images' : 'videos') . '/' . $fileName;
+            $dbPath = '/assets/uploads/' . ($fileType == 'image' ? 'images' : 'videos') . '/' . $fileName;
             
             try {
                 $stmt = $pdo->prepare("INSERT INTO media_library (file_name, file_path, file_type, uploaded_by) VALUES (?, ?, ?, ?)");
@@ -165,3 +165,4 @@ function confirmDelete(id) {
 </script>
 
 <?php include '../includes/footer.php'; ?>
+s/footer.php'; ?>

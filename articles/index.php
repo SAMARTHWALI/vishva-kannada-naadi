@@ -39,7 +39,7 @@ include '../includes/header.php';
         <p class="text-muted">Manage your editorial content</p>
     </div>
     <div class="col-md-6 text-md-end">
-        <a href="/vishwakannadanaadi/articles/create.php" class="btn btn-primary"><i class="fas fa-plus me-2"></i>New Article</a>
+        <a href="/articles/create.php" class="btn btn-primary"><i class="fas fa-plus me-2"></i>New Article</a>
     </div>
 </div>
 
@@ -88,7 +88,7 @@ include '../includes/header.php';
                         <td><?php echo date('M d, Y', strtotime($article['created_at'])); ?></td>
                         <td class="text-end pe-4">
                             <div class="btn-group">
-                                <a href="/vishwakannadanaadi/articles/edit.php?id=<?php echo $article['id']; ?>" class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit"></i></a>
+                                <a href="/articles/edit.php?id=<?php echo $article['id']; ?>" class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit"></i></a>
                                 <button type="button" class="btn btn-sm btn-outline-danger" onclick="confirmDelete(<?php echo $article['id']; ?>)"><i class="fas fa-trash"></i></button>
                             </div>
                         </td>
@@ -111,9 +111,12 @@ include '../includes/header.php';
 <script>
 function confirmDelete(id) {
     if (confirm('Are you sure you want to delete this article? This action cannot be undone.')) {
-        window.location.href = '/vishwakannadanaadi/articles/delete.php?id=' + id;
+        window.location.href = '/articles/delete.php?id=' + id;
     }
 }
+</script>
+
+<?php include '../includes/footer.php'; ?>
 </script>
 
 <?php include '../includes/footer.php'; ?>
